@@ -1,0 +1,72 @@
+# ==============================
+# Configuración del servidor
+# ==============================
+server:
+  port: 8080
+
+spring:
+  application:
+    name: TaskList
+
+  # ==============================
+  # Base de datos H2 (desarrollo)
+  # ==============================
+  datasource:
+    url: jdbc:h2:mem:tododb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # ==============================
+  # Configuración para PostgreSQL (producción)
+  # ==============================
+  # datasource:
+  #   url: jdbc:postgresql://localhost:5432/tododb
+  #   username: postgres
+  #   password: tu_password
+  #   driver-class-name: org.postgresql.Driver
+
+  # ==============================
+  # JPA / Hibernate
+  # ==============================
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+        # Para PostgreSQL usar:
+        # dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# ==============================
+# JWT Configuration
+# ==============================
+jwt:
+  secret: MiClaveSecretaSuperSeguraParaJWT2024TodoApp123456789
+  expiration: 86400000 # 24 horas en milisegundos
+
+# ==============================
+# CORS Configuration
+# ==============================
+cors:
+  allowed-origins:
+    - http://localhost:3000
+    - http://localhost:5173
+
+# ==============================
+# Logging
+# ==============================
+logging:
+  level:
+    com:
+      todoapp: DEBUG
+    org:
+      springframework:
+        security: DEBUG
